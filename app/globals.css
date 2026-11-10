@@ -1,0 +1,196 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   forHuman Design System — tokens, animaciones y utilidades.
+   Copia este archivo (o su contenido) a app/globals.css de un proyecto nuevo.
+   ========================================================================== */
+
+:root {
+  /* Colores de marca */
+  --black: #0d0d0d;
+  --white: #f7f7f7;
+  --yellow: #ffbe00;
+  --blue: #012edc;
+  --blue-light: #dee3fb;
+  --blue-hover: #5b69d1;
+
+  /* Neutros */
+  --gray-800: #262626;
+  --gray-600: #595959;
+  --gray-500: #919191;
+  --gray-300: #cccccc;
+  --gray-100: #f4f4f4;
+  --pure-white: #ffffff;
+  --pure-black: #000000;
+
+  /* Bordes */
+  --border-subtle: rgba(13, 13, 13, 0.12);
+  --border-dark: rgba(255, 255, 255, 0.2);
+
+  /* Radios */
+  --radius-sm: 4px;
+  --radius-md: 16px;
+  --radius-full: 999px;
+
+  /* Movimiento */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Alias semánticos */
+  --background: var(--white);
+  --foreground: var(--black);
+  --muted: var(--gray-500);
+  --accent: var(--blue);
+}
+
+/* Tema "Sessions": negro + amarillo, sin azul. Envuelve una sección con
+   <div className="theme-sessions"> y los componentes cambian solos. */
+.theme-sessions {
+  --yellow: #ffe100;
+  --blue: #0d0d0d;
+  --blue-light: #fdf48b;
+  --blue-hover: #3a3a3a;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-brand-yellow: var(--yellow);
+  --color-brand-blue: var(--blue);
+  --color-brand-blue-light: var(--blue-light);
+  --font-sans: var(--font-body);
+  --font-display: var(--font-display);
+  --font-mono: var(--font-mono);
+  --font-accent: var(--font-accent);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+/* ---------- Animaciones ---------- */
+
+/* Ventana / modal que aparece y desaparece */
+@keyframes shs-materialize {
+  from { opacity: 0; transform: scale(0.96); filter: blur(6px); }
+  to   { opacity: 1; transform: scale(1);    filter: blur(0); }
+}
+@keyframes shs-dematerialize {
+  from { opacity: 1; transform: scale(1);    filter: blur(0); }
+  to   { opacity: 0; transform: scale(0.96); filter: blur(6px); }
+}
+.shs-app-window { animation: shs-materialize 0.32s var(--ease-out); }
+.shs-app-window-closing {
+  animation: shs-dematerialize 0.22s var(--ease-in) forwards;
+  pointer-events: none;
+}
+
+/* Loader giratorio */
+@keyframes shs-spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* Skeleton: brillo que cruza */
+@keyframes shs-shimmer {
+  from { background-position: 150% 0; }
+  to   { background-position: -50% 0; }
+}
+
+/* Carrusel infinito: duplica el contenido y anima la pista */
+@keyframes shs-marquee {
+  from { transform: translate3d(0, 0, 0); }
+  to   { transform: translate3d(-50%, 0, 0); }
+}
+.shs-marquee-wrap:hover .shs-marquee-track { animation-play-state: paused !important; }
+
+/* Punto verde que "respira" (estado en vivo) */
+@keyframes shs-pulse-dot {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(53, 199, 89, 0.45); }
+  50%      { box-shadow: 0 0 0 5px rgba(53, 199, 89, 0); }
+}
+
+/* ---------- Utilidades ---------- */
+
+/* Texto resaltado estilo "selección de iOS" */
+.shs-ios-select {
+  color: inherit;
+  isolation: isolate;
+  background: color-mix(in srgb, var(--yellow) 18%, transparent);
+  margin: 0 0.2em;
+  padding: 0.04em 0.18em;
+  display: inline;
+  position: relative;
+  box-shadow: inset 2px 0 var(--yellow), inset -2px 0 var(--yellow);
+}
+
+/* Fotos en duotono azul con grano (requiere <DuotoneFilter /> en el layout) */
+.shs-duotone { filter: url(#shs-duotone); }
+
+/* Barra de scroll fina */
+.shs-scroll { overflow-x: hidden; }
+.shs-scroll::-webkit-scrollbar { width: 10px; height: 10px; }
+.shs-scroll::-webkit-scrollbar-track { background: transparent; }
+.shs-scroll::-webkit-scrollbar-thumb {
+  background-color: rgba(0, 0, 0, 0.25);
+  background-clip: padding-box;
+  border: 2px solid transparent;
+  border-radius: 8px;
+}
+.shs-scroll-dark::-webkit-scrollbar-thumb { background-color: rgba(255, 255, 255, 0.55); }
+
+/* Tarjeta de foto que crece al pasar el mouse y muestra info */
+.shs-spk-card {
+  display: block;
+  position: relative;
+  width: 300px;
+  aspect-ratio: 3 / 4;
+  border-radius: 24px;
+  overflow: hidden;
+  background: var(--blue-light);
+  transition: transform 0.4s var(--ease-out), box-shadow 0.4s ease;
+  outline: none;
+}
+.shs-spk-card:hover,
+.shs-spk-card:focus-visible {
+  transform: scale(1.1);
+  z-index: 3;
+  box-shadow: 0 16px 32px rgba(13, 13, 13, 0.16);
+}
+.shs-spk-info {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  padding: 72px 18px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: var(--white);
+  background: linear-gradient(0deg, rgba(13, 13, 13, 0.85), rgba(13, 13, 13, 0));
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.3s ease, transform 0.4s var(--ease-out);
+}
+.shs-spk-card:hover .shs-spk-info,
+.shs-spk-card:focus-visible .shs-spk-info { opacity: 1; transform: none; }
+@media (hover: none) { .shs-spk-info { opacity: 1; transform: none; } }
+
+/* Móvil: botones con 16px */
+@media (max-width: 859px) {
+  .shs-principal-btn,
+  .shs-text-btn { font-size: 16px !important; }
+  .shs-spk-card { width: 240px; }
+}
+
+/* Respeta a quien prefiere menos movimiento */
+@media (prefers-reduced-motion: reduce) {
+  .shs-app-window { animation: none; }
+  .shs-app-window,
+  .shs-dock-icon {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
