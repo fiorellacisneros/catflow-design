@@ -5,6 +5,7 @@ import { AnchorHTMLAttributes, CSSProperties, ReactNode, useState } from "react"
 export function TextButton({
   children,
   style,
+  className,
   ...rest
 }: {
   children?: ReactNode;
@@ -13,13 +14,12 @@ export function TextButton({
   const [hover, setHover] = useState(false);
   return (
     <a
-      className="shs-text-btn"
+      className={["shs-text-btn", className].filter(Boolean).join(" ")}
       onMouseEnter={() => setHover(true)}
       onMouseLeave={() => setHover(false)}
       style={{
         display: "inline-flex",
         font: "500 20px/1 'Work Sans',sans-serif",
-        color: "var(--blue)",
         textDecoration: "none",
         cursor: "pointer",
         width: "fit-content",
@@ -38,7 +38,7 @@ export function TextButton({
               display: "block",
               height: 2,
               width: hover ? "100%" : "0%",
-              background: "var(--blue)",
+              background: "currentColor",
               transition: "width 0.3s cubic-bezier(0.4, 0, 0.2, 1)",
             }}
           />

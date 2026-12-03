@@ -3,17 +3,6 @@
 import { ButtonHTMLAttributes, CSSProperties, useRef, useState } from "react";
 import { GlowLayer, GlowLoopAnimation, useGlowHover } from "./useGlowHover";
 
-const VARIANTS: Record<string, CSSProperties> = {
-  primary: { background: "var(--blue)", color: "var(--white)" },
-  dark: { background: "var(--black)", color: "var(--white)" },
-  light: { background: "var(--white)", color: "var(--black)" },
-  outline: {
-    background: "transparent",
-    color: "var(--white)",
-    boxShadow: "inset 0 0 0 1px var(--white)",
-  },
-};
-
 export function PrincipalButton({
   variant = "dark",
   loopAnimation = "off",
@@ -22,6 +11,7 @@ export function PrincipalButton({
   withArrow = true,
   glowColor,
   glowBlend,
+  className,
   ...rest
 }: {
   variant?: "primary" | "dark" | "light" | "outline";
@@ -36,7 +26,8 @@ export function PrincipalButton({
   glowBlend?: "screen" | "multiply" | "normal";
 } & ButtonHTMLAttributes<HTMLButtonElement>) {
   const ref = useRef<HTMLButtonElement>(null);
-  const [hover, setHover] = useState(false);
+  const [hovered, setHover] = useState(false);
+  const hover = hovered && !rest.disabled;
   const haloColor = glowColor ?? (variant === "light" ? "0,0,0" : "255,255,255");
   // Screen blend only ever lightens, so a black glow (on the light/white
   // variant) needs multiply instead, or it would be invisible.
@@ -54,14 +45,13 @@ export function PrincipalButton({
     cursor: "pointer",
     font: "500 20px/1 'Work Sans',sans-serif",
     whiteSpace: "nowrap",
-    transition: "opacity 0.15s ease, transform 0.1s ease",
-    ...VARIANTS[variant],
+    transition: "background-color 0.2s ease, color 0.2s ease, transform 0.1s ease",
     ...style,
   };
   return (
     <button
       ref={ref}
-      className="shs-principal-btn"
+      className={["shs-principal-btn", `shs-btn-${variant}`, className].filter(Boolean).join(" ")}
       style={base}
       onMouseDown={(e) => (e.currentTarget.style.transform = "scale(0.97)")}
       onMouseUp={(e) => (e.currentTarget.style.transform = "scale(1)")}

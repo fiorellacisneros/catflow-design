@@ -1,4 +1,4 @@
-# forHuman Design System
+# Catflow Design
 
 Repo de partida. Quien lo usa suele ser **no desarrolladora**: explica simple y sin jerga.
 
@@ -9,5 +9,5 @@ Repo de partida. Quien lo usa suele ser **no desarrolladora**: explica simple y 
 4. Para otra marca, cambia las variables de `:root` o usa una clase de tema (ver `.theme-sessions`).
 
 ## Al modificar este repo
-- Cada componente nuevo o cambio de token se refleja en `app/page.tsx` (muestra) y en `docs/DESIGN-SYSTEM.md`.
+- Cada componente nuevo o cambio de token se refleja en `app/page.tsx` (muestra), en sus controles de `app/Stories.tsx` y en `docs/DESIGN-SYSTEM.md`.
 - Corre `npm run typecheck` y `npm run build` antes de subir.

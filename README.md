@@ -1,8 +1,17 @@
-# forHuman Design System
+# Catflow Design
 
-Punto de partida para proyectos nuevos de forHuman: colores, tipografías, botones, tarjetas y animaciones ya listos. Sale de los sitios de superHuman School y Human Sessions.
+El design system de forHuman para proyectos nuevos: colores, tipografías, botones, tarjetas y animaciones ya listos. Sale de los sitios de superHuman School y Human Sessions.
 
 Corre `npm install && npm run dev` y abre `/` para ver todo en una página de muestra.
+
+## Skills para Claude Code
+
+| Quieres | Skill |
+|---|---|
+| Una presentación | `presentaciones-forhuman` |
+| Una web | `web-forhuman` |
+
+Están en `.claude/skills/` y funcionan al abrir Claude Code en esta carpeta. La página de muestra las explica en el botón **Pruébalo con Claude**
 
 ## Qué incluye
 
@@ -12,7 +21,7 @@ Corre `npm install && npm run dev` y abre `/` para ver todo en una página de mu
 | Tipografías (Manrope, Work Sans, Inconsolata, Reenie Beanie) | `app/layout.tsx` |
 | Animaciones (ventana, loader, skeleton, marquee, pulso, brillo del botón) | `app/globals.css` y `components/design-system/` |
 | Botones: `PrincipalButton`, `TextButton` | `components/design-system/` |
-| `Tag`, `Header`, `DataStat`, `CardAprendizaje`, `CardPricing`, `PromoCard`, `Loader`, `Skeleton` | `components/design-system/` |
+| `Tag`, `Header`, `DataStat`, `CardAprendizaje`, `CardPricing`, `PromoCard`, `Loader`, `Skeleton`, `Input`, `Select`, `Modal`, `ApplyForm`, `GlitchImage`, `IconCard`, `Faq`, `EmailCopy`, `SiteFooter` | `components/design-system/` |
 | Fotos en duotono azul con grano | `DuotoneFilter` + clase `.shs-duotone` |
 
 Detalle de cada pieza: [`docs/DESIGN-SYSTEM.md`](docs/DESIGN-SYSTEM.md).
@@ -24,6 +33,7 @@ Detalle de cada pieza: [`docs/DESIGN-SYSTEM.md`](docs/DESIGN-SYSTEM.md).
 3. Copia a tu proyecto:
    - `components/design-system/` completa
    - `public/beachball.svg` (lo usa `Loader`)
+   - `public/logo-forhuman-footer.svg` (lo usa `SiteFooter`)
    - el contenido de `app/globals.css` (o pégalo después de `@import "tailwindcss"`)
    - las fuentes y `<DuotoneFilter />` de `app/layout.tsx`
 4. Importa: `import { PrincipalButton, Tag } from "@/components/design-system"`.

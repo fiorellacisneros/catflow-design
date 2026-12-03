@@ -10,7 +10,7 @@ const inconsolata = Inconsolata({ subsets: ["latin"], variable: "--font-mono", d
 const reenieBeanie = Reenie_Beanie({ subsets: ["latin"], weight: "400", variable: "--font-accent", display: "swap" }); // acentos a mano
 
 export const metadata: Metadata = {
-  title: "forHuman Design System",
+  title: "Catflow Design",
   description: "Colores, tipografías, botones y animaciones de forHuman para arrancar proyectos nuevos.",
 };
 
