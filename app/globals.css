@@ -192,6 +192,32 @@ body {
 .shs-text-btn:hover, .shs-text-btn[data-state="hover"] { color: var(--button-text-color-hover); }
 .shs-text-btn:active, .shs-text-btn[data-state="active"] { color: var(--button-text-color-active); }
 
+/* ---------- Tipografía: títulos y texto ---------- */
+:root {
+  --text-h1: clamp(40px, 7vw, 64px);
+  --text-h2: clamp(32px, 5vw, 48px);
+  --text-h3: clamp(26px, 3.5vw, 32px);
+  --text-h4: clamp(22px, 3vw, 28px);
+  --text-h5: clamp(20px, 2.5vw, 24px);
+  --text-h6: 18px;
+  --text-lg: clamp(18px, 2.5vw, 24px);
+  --text-md: 18px;
+  --text-sm: 16px;
+  --text-xs: 14px;
+  --text-xxs: 12px;
+}
+.shs-h1 { margin: 0; font: 400 var(--text-h1)/1.05 var(--font-display); letter-spacing: -0.03em; }
+.shs-h2 { margin: 0; font: 400 var(--text-h2)/1.1 var(--font-display); letter-spacing: -0.03em; }
+.shs-h3 { margin: 0; font: 400 var(--text-h3)/1.15 var(--font-display); letter-spacing: -0.03em; }
+.shs-h4 { margin: 0; font: 400 var(--text-h4)/1.15 var(--font-display); letter-spacing: -0.03em; }
+.shs-h5 { margin: 0; font: 400 var(--text-h5)/1.2 var(--font-display); letter-spacing: -0.03em; }
+.shs-h6 { margin: 0; font: 400 var(--text-h6)/1.25 var(--font-display); letter-spacing: -0.03em; }
+.shs-text-lg { margin: 0; font: 300 var(--text-lg)/1.35 var(--font-body); }
+.shs-text-md { margin: 0; font: 300 var(--text-md)/1.5 var(--font-body); }
+.shs-text-sm { margin: 0; font: 300 var(--text-sm)/1.5 var(--font-body); }
+.shs-text-xs { margin: 0; font: 400 var(--text-xs)/1.45 var(--font-body); }
+.shs-text-xxs { margin: 0; font: 400 var(--text-xxs)/1.4 var(--font-body); }
+
 /* ---------- Modal ---------- */
 .shs-modal { margin: auto; padding: 0; border: none; border-radius: 20px; width: min(520px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45); }
 .shs-modal::backdrop { background: rgba(13, 13, 13, 0.62); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }

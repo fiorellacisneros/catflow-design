@@ -20,6 +20,24 @@ const SEMANTIC = [
   { title: "Gray", tokens: ["gray-800", "gray-600", "gray-500", "gray-300", "gray-100"] },
 ];
 
+/* [nombre, tamaño · interlineado, para qué] — los tamaños viven en app/globals.css */
+const HEADINGS = [
+  ["h1", "40–64px · 1.05", "Título de portada. Uno por página."],
+  ["h2", "32–48px · 1.1", "Título de sección."],
+  ["h3", "26–32px · 1.15", "Subsección."],
+  ["h4", "22–28px · 1.15", "Título de tarjeta o modal."],
+  ["h5", "20–24px · 1.2", "Tarjeta pequeña."],
+  ["h6", "18px · 1.25", "Título de lista o grupo."],
+];
+
+const TEXT_SIZES = [
+  ["lg", "18–24px · 1.35", "Entradilla bajo un título."],
+  ["md", "18px · 1.5", "Párrafo destacado o de lectura larga."],
+  ["sm", "16px · 1.5", "Párrafo normal. El de siempre."],
+  ["xs", "14px · 1.45", "Notas, ayudas y tarjetas compactas."],
+  ["xxs", "12px · 1.4", "Letra pequeña. Nunca para párrafos largos."],
+];
+
 const VARIANTS = ["primary", "dark", "light", "outline"] as const;
 const STATES = ["default", "hover", "active", "focus", "disabled"] as const;
 
@@ -48,7 +66,7 @@ const NAV: NavGroup[] = [
     about: "Lo básico: de aquí sale todo lo demás.",
     items: [
       { id: "colors", label: "Colors", about: "Primitivos y su uso" },
-      { id: "typography", label: "Typography", about: "Cuatro familias" },
+      { id: "typography", label: "Typography", about: "Títulos h1–h6 y párrafos" },
       { id: "radius", label: "Radius", about: "Esquinas redondeadas" },
       { id: "themes", label: "Themes", about: "Claro y oscuro" },
       { id: "motion", label: "Motion", about: "Animaciones base" },
@@ -92,6 +110,23 @@ const NAV: NavGroup[] = [
     ],
   },
 ];
+
+function TypeScale({ rows, prefix, sample }: { rows: string[][]; prefix: string; sample: string }) {
+  return (
+    <div>
+      {rows.map(([name, size, use]) => (
+        <div key={name} className="ds-type-row">
+          <div className="ds-type-meta">
+            <code>.{prefix}{name}</code>
+            <span>{size}</span>
+            <small>{use}</small>
+          </div>
+          <p className={prefix + name}>{sample}</p>
+        </div>
+      ))}
+    </div>
+  );
+}
 
 function Section({ id, group, title, description, children }: { id: string; group?: string; title: string; description: string; children: React.ReactNode }) {
   return (
@@ -166,11 +201,20 @@ export default function Page() {
           <Swatches groups={SEMANTIC.map((g) => ({ ...g, title: `Semantic · ${g.title}` }))} />
         </Section>
 
-        <Section id="typography" group="Foundations" title="Typography" description="Cuatro familias, cada una con un trabajo.">
-          <div style={{ display: "flex", flexDirection: "column", gap: 28 }}>
-            <div><span style={label}>Manrope · títulos</span><div style={{ font: "400 clamp(36px, 7vw, 64px)/1.1 var(--font-display)", letterSpacing: "-0.03em" }}>Construye sin código.</div></div>
-            <div><span style={label}>Work Sans · texto (300 / 400 / 500 / 600)</span><div style={{ font: "300 24px/1.3 var(--font-body)" }}>Aprende a crear sitios profesionales con tus propias manos.</div></div>
-            <div><span style={label}>Inconsolata · etiquetas y fechas</span><div style={{ font: "600 16px/1 var(--font-mono)", letterSpacing: "0.1em", textTransform: "uppercase" }}>Vie 16 oct · 6:15 pm</div></div>
+        <Section id="typography" group="Foundations" title="Typography" description="Títulos y texto, cada uno con sus tamaños.">
+          <div className="ds-block">
+            <h2 className="shs-h4">Títulos</h2>
+            <span style={label}>Manrope 400</span>
+            <TypeScale rows={HEADINGS} prefix="shs-" sample="Construye sin código" />
+          </div>
+          <div className="ds-block">
+            <h2 className="shs-h4">Texto (párrafos)</h2>
+            <span style={label}>Work Sans 300 · en xs y xxs, 400</span>
+            <TypeScale rows={TEXT_SIZES} prefix="shs-text-" sample="Aprende a crear sitios profesionales con tus propias manos." />
+          </div>
+          <div className="ds-block">
+            <h2 className="shs-h4">Detalles</h2>
+            <div><span style={label}>Inconsolata · etiquetas y fechas</span><div style={{ font: "600 16px/1 var(--font-mono)", letterSpacing: "0.1em", textTransform: "uppercase", marginTop: 10 }}>Vie 16 oct · 6:15 pm</div></div>
             <div><span style={label}>Reenie Beanie · acentos a mano</span><div style={{ font: "400 44px/1 var(--font-accent)", color: "var(--blue)", transform: "rotate(-3deg)", transformOrigin: "left" }}>¡y sumando!</div></div>
           </div>
         </Section>
