@@ -64,10 +64,35 @@ Focus (teclado): borde de 2px `--button-focus-ring`. En `.theme-sessions`, prima
 ## Typography
 | Uso | Fuente | Variable | Receta |
 |---|---|---|---|
-| Títulos | Manrope 400 | `--font-display` | `letter-spacing: -0.03em`, line-height 1.05–1.1, `clamp(32px, 7.5vw, 64px)` |
-| Texto | Work Sans 300/400/500/600 | `--font-body` | cuerpo 300, 16–24px, line-height 1.3–1.4 |
+| Títulos | Manrope 400 | `--font-display` | `letter-spacing: -0.03em`, line-height 1.05–1.1 |
+| Texto | Work Sans 300/400/500/600 | `--font-body` | ver la escala de abajo |
 | Etiquetas / fechas | Inconsolata 600 | `--font-mono` | 13px, MAYÚSCULAS, `letter-spacing: 0.1em` |
 | Acentos a mano | Reenie Beanie | `--font-accent` | 22–52px, rotado −3° a −6°, en azul o amarillo |
+
+### Títulos
+Manrope 400, `letter-spacing: -0.03em`.
+
+| Clase | Variable | Tamaño (px) | Interlineado | Para |
+|---|---|---|---|---|
+| `.shs-h1` | `--text-h1` | 40–64 | 1.05 | Título de portada. Uno por página. |
+| `.shs-h2` | `--text-h2` | 32–48 | 1.1 | Título de sección. |
+| `.shs-h3` | `--text-h3` | 26–32 | 1.15 | Subsección. |
+| `.shs-h4` | `--text-h4` | 22–28 | 1.15 | Título de tarjeta o modal. |
+| `.shs-h5` | `--text-h5` | 20–24 | 1.2 | Tarjeta pequeña. |
+| `.shs-h6` | `--text-h6` | 18 | 1.25 | Título de lista o grupo. |
+
+### Texto (párrafos)
+Work Sans 300; en `xs` y `xxs` sube a 400 para que se lea.
+
+| Clase | Variable | Tamaño (px) | Interlineado | Para |
+|---|---|---|---|---|
+| `.shs-text-lg` | `--text-lg` | 18–24 | 1.35 | Entradilla bajo un título. |
+| `.shs-text-md` | `--text-md` | 18 | 1.5 | Párrafo destacado o de lectura larga. |
+| `.shs-text-sm` | `--text-sm` | 16 | 1.5 | Párrafo normal. El de siempre. |
+| `.shs-text-xs` | `--text-xs` | 14 | 1.45 | Notas, ayudas y tarjetas compactas. |
+| `.shs-text-xxs` | `--text-xxs` | 12 | 1.4 | Letra pequeña. Nunca para párrafos largos. |
+
+El tamaño es visual: la etiqueta HTML sigue el orden de la página (`<h2 className="shs-h4">` es válido).
 
 ## Radius
 `--radius-sm 4px` (tags) · `--radius-md 16px` (tarjetas) · `--radius-full 999px` (botones). Tarjetas de foto: 24px.
