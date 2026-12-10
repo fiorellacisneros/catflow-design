@@ -79,6 +79,7 @@ const NAV: NavGroup[] = [
       { id: "buttons", label: "Buttons", about: "Cuatro variantes y estados" },
       { id: "links", label: "Links", about: "Flecha, tachado y copiar correo" },
       { id: "inputs", label: "Inputs", about: "Campo, lista y suscripción" },
+      { id: "code", label: "Code", about: "Comando en línea y con Copiar" },
       { id: "tags", label: "Tags", about: "Etiquetas de estado" },
       { id: "highlights", label: "Highlights", about: "Texto resaltado" },
       { id: "images", label: "Images", about: "Foto con efecto glitch" },
@@ -91,6 +92,8 @@ const NAV: NavGroup[] = [
     items: [
       { id: "headers", label: "Headers & stats", about: "Encabezados y cifras" },
       { id: "cards", label: "Cards", about: "Módulo, promo, icono y precio" },
+      { id: "steps", label: "Tabs & steps", about: "Pestañas, pasos y nota" },
+      { id: "compare", label: "Compare", about: "Sin y con, fila por fila" },
       { id: "faq", label: "FAQ", about: "Preguntas que se abren" },
     ],
   },
@@ -279,6 +282,10 @@ export default function Page() {
           <Stories id="inputs" />
         </Section>
 
+        <Section id="code" group="Atoms" title="Code" description="Un comando dentro de un párrafo o en su propia caja, con botón para copiarlo.">
+          <Stories id="code" />
+        </Section>
+
         <Section id="tags" group="Atoms" title="Tags" description="Etiquetas cortas de estado.">
           <Stories id="tags" />
         </Section>
@@ -301,6 +308,14 @@ export default function Page() {
 
         <Section id="cards" group="Molecules" title="Cards" description="Para módulos, promociones, enlaces y precios.">
           <Stories id="cards" />
+        </Section>
+
+        <Section id="steps" group="Molecules" title="Tabs & steps" description="Elige una opción y sigue la guía paso a paso. Usa Tabs + Steps juntos para un setup por herramienta.">
+          <Stories id="steps" />
+        </Section>
+
+        <Section id="compare" group="Molecules" title="Compare" description="Cuenta un problema en filas: qué pasa sin tu producto y qué pasa con él.">
+          <Stories id="compare" />
         </Section>
 
         <Section id="faq" group="Molecules" title="FAQ" description="Preguntas que se abren de una en una.">
