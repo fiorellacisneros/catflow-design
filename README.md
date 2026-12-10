@@ -21,7 +21,7 @@ Están en `.claude/skills/` y funcionan al abrir Claude Code en esta carpeta. La
 | Tipografías (Manrope, Work Sans, Inconsolata, Reenie Beanie) | `app/layout.tsx` |
 | Animaciones (ventana, loader, skeleton, marquee, pulso, brillo del botón) | `app/globals.css` y `components/design-system/` |
 | Botones: `PrincipalButton`, `TextButton` | `components/design-system/` |
-| `Tag`, `Header`, `DataStat`, `CardAprendizaje`, `CardPricing`, `PromoCard`, `Loader`, `Skeleton`, `Input`, `Select`, `Modal`, `ApplyForm`, `GlitchImage`, `IconCard`, `Faq`, `EmailCopy`, `SiteFooter` | `components/design-system/` |
+| `Tag`, `Header`, `DataStat`, `CardAprendizaje`, `CardPricing`, `PromoCard`, `Loader`, `Skeleton`, `Input`, `Select`, `Modal`, `ApplyForm`, `GlitchImage`, `IconCard`, `Faq`, `EmailCopy`, `SiteFooter`, `InlineCode`, `CodeBlock`, `Tabs`, `Steps`, `Note`, `CompareTable` | `components/design-system/` |
 | Fotos en duotono azul con grano | `DuotoneFilter` + clase `.shs-duotone` |
 
 Detalle de cada pieza: [`docs/DESIGN-SYSTEM.md`](docs/DESIGN-SYSTEM.md).

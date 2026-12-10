@@ -12,8 +12,8 @@ La portada (Overview) tiene un encabezado, los colores de marca y el índice por
 |---|---|
 | — | Overview |
 | Foundations | Colors · Typography · Radius · Themes · Motion |
-| Atoms | Buttons · Links (`TextButton`, `StrikeLink`, `EmailCopy`) · Inputs (`Input`, `Select`, `SubscribeInput`) · Tags · Highlights · Images (`GlitchImage`) · Loaders (`Loader`, `Skeleton`) |
-| Molecules | Headers & stats (`Header`, `DataStat`) · Cards (`LearningCard`, `PromoCard`, `IconCard`, `CardPricing`) · FAQ (`Faq`) |
+| Atoms | Buttons · Links (`TextButton`, `StrikeLink`, `EmailCopy`) · Inputs (`Input`, `Select`, `SubscribeInput`) · Code (`InlineCode`, `CodeBlock`) · Tags · Highlights · Images (`GlitchImage`) · Loaders (`Loader`, `Skeleton`) |
+| Molecules | Headers & stats (`Header`, `DataStat`) · Cards (`LearningCard`, `PromoCard`, `IconCard`, `CardPricing`) · Tabs & steps (`Tabs`, `Steps`, `Note`) · Compare (`CompareTable`) · FAQ (`Faq`) |
 | Organisms | Modals (`Modal`, `ApplyForm`) · Footer (`SiteFooter`) |
 | Templates | Slides 16:9 |
 
@@ -232,6 +232,45 @@ Píldora de 44px con fondo `--input-bg`; al enfocar, borde `--blue` y halo `--bl
 
 ### StrikeLink
 `<StrikeLink href="…">Instagram</StrikeLink>`. Manrope 22px blanco; al pasar el mouse o enfocar, una línea `--lime` de 2px lo tacha de izquierda a derecha (0.25s). Solo sobre fondo oscuro. Los enlaces externos abren en otra pestaña.
+
+## De flowmcp
+Salieron de la landing de flowmcp (forhuman-lab): una guía de instalación por pasos y la historia del problema. Se pasaron a los tokens y sin texto propio de ese proyecto, para reutilizarlos en cualquier guía.
+
+### InlineCode y CodeBlock
+```tsx
+<p>Escribe <InlineCode>flowmcp connect acme</InlineCode> y presiona Enter.</p>
+<CodeBlock>npm install -g @forhuman/flowmcp</CodeBlock>
+```
+`InlineCode` es una cajita gris (`--gray-100`, borde `--border-subtle`) que hereda el tamaño del párrafo. `CodeBlock` muestra un comando en Inconsolata 13px dentro de una caja gris con botón **Copiar** (`dark`); al copiar, el botón pasa a `--yellow` y dice “Copiado ✓” 1,6 s. Copia exactamente el texto que se ve, así que escribe solo lo que se pueda pegar tal cual (sin `//` comentarios ni `$`). Props: `copyLabel`, `copiedLabel`, `ariaLabel` para otro idioma.
+
+### Tabs
+```tsx
+<Tabs items={[{ id: "cursor", label: "Cursor", icon: <Logo /> }]} value={app} onChange={setApp} ariaLabel="Elige tu app" />
+```
+Píldoras dentro de una barra `--gray-100`; la activa sube en `--pure-white` con una sombra suave y el texto en negrita. Úsalas para elegir **una** opción que cambia el contenido de abajo; no para navegar entre páginas. Con 5 pestañas o menos cabe en una fila; si no, baja a la siguiente.
+
+### Steps
+```tsx
+<Steps items={[
+  { title: "Instala la herramienta.", body: "Abre la Terminal y pega esto.", code: "npm install -g …" },
+  { title: "Pruébalo.", body: "…", code: "…", note: "Si falla, corre esto para ver por qué." },
+]} />
+```
+Una tarjeta por paso con círculo numerado (`--blue`) y una línea `--blue-light` que las une. Cada paso lleva título, texto corto (qué hacer y por qué), una línea fina y el comando con **Copiar**; `note` es una ayuda más suave debajo. Entran una tras otra (0.05s de diferencia). Reglas: un solo comando por paso, el título es una orden (“Instala…”, “Conecta…”), y 5 pasos como máximo. Al cambiar de pestaña, vuelve a montar `Steps` con una `key` para que reanime.
+
+### Note
+`<Note label="¿Qué es un MCP?">Es un complemento…</Note>`. Línea fina arriba, pregunta en negrita y respuesta. Cierra una sección para aclarar un término; una por sección.
+
+### CompareTable
+```tsx
+<CompareTable
+  heading="Un día con 2 clientes"
+  beforeLabel="Sin flowmcp"
+  afterLabel="Con flowmcp"
+  rows={[{ kicker: "9:00", title: "Empiezas con el cliente A", before: "…", after: "…" }]}
+/>
+```
+Cuenta un problema como historia: cada fila es un momento (`kicker` azul + `title`) y dos columnas, **antes** en gris y **después** en negro. Líneas finas entre filas y encabezado en `--gray-100`. Tres filas es lo ideal. Cuenta los hechos tal cual y no inventes cifras. En pantallas angostas las columnas se apilan.
 
 ## Rules
 - Los componentes usan estilos en línea con `var(--…)`: no hay colores sueltos. Si necesitas un color nuevo, agrégalo como variable en `:root`.

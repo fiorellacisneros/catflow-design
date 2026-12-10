@@ -2,8 +2,9 @@
 
 import { useState } from "react";
 import {
-  ApplyForm, CardPricing, DataStat, EmailCopy, Faq, GlitchImage, Header, IconCard, Input, LearningCard, Loader, Modal,
-  PrincipalButton, PromoCard, Select, SiteFooter, Skeleton, StrikeLink, SubscribeInput, Tag, TextButton,
+  ApplyForm, CardPricing, CodeBlock, CompareTable, DataStat, EmailCopy, Faq, GlitchImage, Header, IconCard, InlineCode, Input,
+  LearningCard, Loader, Modal, Note, PrincipalButton, PromoCard, Select, SiteFooter, Skeleton, Steps, StrikeLink, SubscribeInput,
+  Tabs, Tag, TextButton,
 } from "@/components/design-system";
 import { Playground, type Story, type Values } from "./Playground";
 
@@ -21,6 +22,12 @@ function SelectDemo({ v }: { v: Values }) {
       <Select label={String(v.label) || undefined} ariaLabel="Opciones" options={options} value={value} onChange={setValue} disabled={Boolean(v.disabled)} />
     </div>
   );
+}
+
+function TabsDemo({ v }: { v: Values }) {
+  const items = ["Claude Code", "Claude Desktop", "Cursor", "ChatGPT", "Codex"].slice(0, Number(v.count)).map((label) => ({ id: label, label }));
+  const [value, setValue] = useState(items[0].id);
+  return <Tabs items={items} value={items.some((i) => i.id === value) ? value : items[0].id} onChange={setValue} ariaLabel="Elige tu app" />;
 }
 
 function ModalDemo({ v }: { v: Values }) {
@@ -269,6 +276,82 @@ const STORIES: Record<string, Story[]> = {
       ),
     },
   ],
+  code: [{
+    name: "InlineCode",
+    controls: [{ name: "children", help: "Comando o nombre", value: "flowmcp connect acme" }],
+    render: (v) => <p style={{ margin: 0, font: "400 16px/1.6 var(--font-body), sans-serif" }}>Escribe <InlineCode>{s(v, "children")}</InlineCode> y presiona Enter.</p>,
+    code: (v) => `<InlineCode>${v.children}</InlineCode>`,
+  }, {
+    name: "CodeBlock",
+    controls: [
+      { name: "children", help: "Comando que se muestra y se copia", value: "npm install -g @forhuman/flowmcp" },
+      { name: "copyLabel", help: "Texto del botón", value: "Copiar" },
+      { name: "copiedLabel", help: "Texto al copiar", value: "Copiado ✓" },
+    ],
+    render: (v) => (
+      <div style={{ width: "min(520px, 100%)" }}>
+        <CodeBlock copyLabel={s(v, "copyLabel")} copiedLabel={s(v, "copiedLabel")}>{s(v, "children")}</CodeBlock>
+      </div>
+    ),
+    code: (v) => `<CodeBlock>${v.children}</CodeBlock>`,
+  }],
+  steps: [{
+    name: "Tabs",
+    controls: [{ name: "count", help: "Cuántas pestañas", value: 5, min: 2, max: 5, demo: true }],
+    render: (v) => <TabsDemo v={v} />,
+    code: () => `<Tabs\n  items={[{ id: "cursor", label: "Cursor", icon: <Logo /> }]}\n  value={app}\n  onChange={setApp}\n/>`,
+  }, {
+    name: "Steps",
+    controls: [
+      { name: "count", help: "Cuántos pasos", value: 3, min: 1, max: 4, demo: true },
+      { name: "withCode", help: "Comando con botón Copiar", value: true, demo: true },
+      { name: "withNote", help: "Ayuda extra en el último paso", value: false, demo: true },
+    ],
+    render: (v) => (
+      <div style={{ width: "min(680px, 100%)" }}>
+        <Steps
+          key={String(v.count) + String(v.withCode) + String(v.withNote)}
+          items={[
+            { title: "Instala la herramienta.", body: "Abre la Terminal, pega esto y presiona Enter. Se hace una sola vez.", code: v.withCode ? "npm install -g @forhuman/flowmcp" : undefined },
+            { title: "Conecta tu proyecto.", body: "Cambia acme por el nombre de tu proyecto. Se abre el navegador para que inicies sesión.", code: v.withCode ? "flowmcp connect acme" : undefined },
+            { title: "Pruébalo.", body: "Escríbele a tu agente y revisa que responda.", code: v.withCode ? "flowmcp debug acme" : undefined },
+            { title: "Listo.", body: "Ya puedes pedirle cosas por el nombre del conector.", note: v.withNote ? "Si algo falla, el comando de arriba te dice qué." : undefined },
+          ].slice(0, Number(v.count)).map((st, i, all) => (v.withNote && i === all.length - 1 ? { ...st, note: "Si algo falla, el comando de arriba te dice qué." } : st))}
+        />
+      </div>
+    ),
+    code: () => `<Steps\n  items={[\n    { title: "Instala", body: "…", code: "npm install -g …", note: "…" },\n  ]}\n/>`,
+  }, {
+    name: "Note",
+    controls: [
+      { name: "label", help: "Pregunta en negrita", value: "¿Qué es un MCP?", optional: true },
+      { name: "children", help: "Respuesta", value: "Es un complemento para apps de IA: una vez conectado, tu agente puede leer y editar tu sitio." },
+    ],
+    render: (v) => <div style={{ width: "min(680px, 100%)" }}><Note label={s(v, "label") || undefined}>{s(v, "children")}</Note></div>,
+    code: (v) => `<Note${v.label ? ` label="${v.label}"` : ""}>\n  ${v.children}\n</Note>`,
+  }],
+  compare: [{
+    name: "CompareTable",
+    controls: [
+      { name: "heading", help: "Título de la primera columna", value: "Un día con 2 clientes" },
+      { name: "beforeLabel", help: "Columna de antes", value: "Sin flowmcp" },
+      { name: "afterLabel", help: "Columna de ahora", value: "Con flowmcp" },
+      { name: "count", help: "Cuántas filas", value: 3, min: 1, max: 3, demo: true },
+    ],
+    render: (v) => (
+      <CompareTable
+        heading={s(v, "heading")}
+        beforeLabel={s(v, "beforeLabel")}
+        afterLabel={s(v, "afterLabel")}
+        rows={[
+          { kicker: "9:00", title: "Empiezas con el cliente A", before: "Inicias sesión con la cuenta de A y autorizas el conector.", after: "Conectas a A una sola vez. Queda guardado con su propio nombre." },
+          { kicker: "11:30", title: "Te escribe el cliente B", before: "Cierras la sesión de A e inicias sesión con la cuenta de B.", after: "Conectas a B una sola vez. Los dos quedan listos a la vez." },
+          { kicker: "15:00", title: "Vuelve el cliente A", before: "Otra vez: cierras la sesión de B y vuelves a entrar con A.", after: "Le dices a tu agente el nombre del conector. Nada que reconectar." },
+        ].slice(0, Number(v.count))}
+      />
+    ),
+    code: () => `<CompareTable\n  heading="Un día con 2 clientes"\n  beforeLabel="Sin …"\n  afterLabel="Con …"\n  rows={[{ kicker: "9:00", title: "…", before: "…", after: "…" }]}\n/>`,
+  }],
   faq: [{
     name: "Faq",
     controls: [
