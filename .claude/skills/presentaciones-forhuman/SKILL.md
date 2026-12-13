@@ -1,6 +1,6 @@
 ---
 name: presentaciones-forhuman
-description: Crea presentaciones (ppt, slides, diapositivas, deck) de forHuman / Human Sessions con el estilo del ejemplo de Figma. Úsala siempre que pidan una presentación.
+description: Crea presentaciones (ppt, slides, diapositivas, deck) de forHuman / Human Sessions con el estilo del ejemplo de Figma. Úsala siempre que pidan una presentación, salvo las del Summer Camp (esas van con presentaciones-summercamp).
 ---
 
 # Presentaciones forHuman

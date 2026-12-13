@@ -45,3 +45,7 @@ next-env.d.ts
 
 # Playwright debug artifacts
 .playwright-mcp/
+
+# presentaciones exportadas
+presentaciones/*/plantilla/*.pdf
+presentaciones/*/plantilla/*-png/
