@@ -54,7 +54,7 @@ Reemplaza el `<span>` dentro de `.photo` por `<img src="../imagenes/nombre.jpg" 
 ## Reglas de estilo
 - Lienzo 1920 × 1080. Todas las láminas llevan el logo Summer Camp arriba a la izquierda, y la fecha con el logo forHuman a la derecha.
 - **Un solo color de fondo por lámina**: celeste `#9ED3F2`, arena `#F6F3E6`, lila `#BDB8FF`, rosado `#FF8FB8`, naranja `#FF5B1F` o limón `#E8E52A`. Alterna y repite mucho el arena.
-- **Texto siempre azul marino `#14224A`** (o crema sobre azul marino). Pasa AA en todos los fondos. La única excepción es el título limón de la portada, que funciona como logotipo.
+- **Texto siempre azul marino `#14224A`** (o crema sobre azul marino). Pasa AA en todos los fondos. Nunca texto limón sobre celeste, rosado, lila o arena: no se lee.
 - Work Sans 800 en mayúsculas para títulos, Work Sans 500 para texto, Inconsolata para etiquetas. Bagel Fat One solo en el logo.
 - Recursos, los mismos de la web: manchas en las esquinas, ventana de terminal, ticket con cinta, sello de estrella, chips, subrayado a mano, líneas finas y grano. **No agregues otros** (soles grandes, olas, emojis o degradados).
 - Máximo una idea por lámina.
