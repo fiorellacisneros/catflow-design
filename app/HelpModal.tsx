@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { usePathname } from "next/navigation";
 import { Modal, PrincipalButton } from "@/components/design-system";
 
 const GUIDES = [
@@ -10,13 +11,25 @@ const GUIDES = [
     prompt: "Usa la skill presentaciones-forhuman para crear una presentación sobre [tema], el [fecha], con [ponentes].",
   },
   {
+    question: "¿Vas a dar una charla en el Summer Camp?",
+    camp: true,
+    skill: "presentaciones-summercamp",
+    prompt: "Usa la skill presentaciones-summercamp para crear mi presentación sobre [tema]. Soy [nombre] y quiero contar [puntos].",
+  },
+  {
     question: "¿Quieres hacer una web?",
     skill: "web-forhuman",
     prompt: "Usa la skill web-forhuman para crear una web de [qué es] dirigida a [quién].",
   },
 ];
 
+const REPO = "https://github.com/fiorellacisneros/catflow-design";
+const CLONE = `git clone ${REPO}.git`;
+
 export function HelpModal({ compact = false }: { compact?: boolean }) {
+  // En /summer-camp solo se muestran las guías del evento; en el resto, las de forHuman.
+  const isCamp = usePathname() === "/summer-camp";
+  const guides = GUIDES.filter((g) => Boolean(g.camp) === isCamp);
   const [open, setOpen] = useState(false);
   const [copied, setCopied] = useState<string | null>(null);
 
@@ -48,7 +61,17 @@ export function HelpModal({ compact = false }: { compact?: boolean }) {
         title="¿Qué quieres crear?"
         subtitle="Abre Claude Code en la carpeta del proyecto Catflow Design, copia una frase y completa lo que está entre corchetes."
       >
-          {GUIDES.map((g) => (
+          <div className="ds-guide">
+            <h3>Primero: descarga el proyecto</h3>
+            <span>
+              Las skills vienen dentro del repo <a href={REPO} target="_blank" rel="noreferrer">catflow-design en GitHub</a>. Es privado: pide acceso al equipo.
+            </span>
+            <blockquote><code>{CLONE}</code></blockquote>
+            <button type="button" className="ds-copy" onClick={() => copy("clone", CLONE)}>
+              {copied === "clone" ? "¡Copiado!" : "Copiar comando"}
+            </button>
+          </div>
+          {guides.map((g) => (
             <div key={g.skill} className="ds-guide">
               <h3>{g.question}</h3>
               <span>Usa la skill <code>{g.skill}</code></span>

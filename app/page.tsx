@@ -2,6 +2,7 @@ import { PrincipalButton, TextButton } from "@/components/design-system";
 import { Stories } from "./Stories";
 import { SlidesShowcase } from "./SlidesShowcase";
 import { Sidebar, type NavGroup } from "./Sidebar";
+import { LegalFooter, License } from "./License";
 import { HelpModal } from "./HelpModal";
 import "./showcase.css";
 
@@ -112,6 +113,11 @@ const NAV: NavGroup[] = [
       { id: "slides", label: "Slides 16:9", about: "Presentaciones forHuman" },
     ],
   },
+  {
+    title: "Legal",
+    about: "De quién es todo esto y cómo se usa.",
+    items: [{ id: "license", label: "Uso de marca y licencia", about: "Propiedad de forHuman" }],
+  },
 ];
 
 function TypeScale({ rows, prefix, sample }: { rows: string[][]; prefix: string; sample: string }) {
@@ -188,6 +194,8 @@ function Overview() {
           </div>
         </div>
       ))}
+
+      <LegalFooter />
     </section>
   );
 }
@@ -332,6 +340,9 @@ export default function Page() {
 
         <Section id="slides" group="Templates" title="Slides 16:9" description="Todas llevan for human y la fecha arriba.">
           <SlidesShowcase />
+        </Section>
+        <Section id="license" group="Legal" title="Uso de marca y licencia" description="© 2026 forHuman. Todos los derechos reservados.">
+          <License />
         </Section>
       </main>
     </div>

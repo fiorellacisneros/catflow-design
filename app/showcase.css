@@ -141,3 +141,16 @@
 .ds-type-meta { display: flex; flex-direction: column; gap: 4px; font: 400 13px/1.4 var(--font-body); color: var(--gray-600); }
 .ds-type-meta code { font: 600 14px/1.3 var(--font-mono), monospace; color: var(--blue); }
 @media (max-width: 760px) { .ds-type-row { grid-template-columns: minmax(0, 1fr); gap: 10px; } }
+
+/* Selector de marca en el menú */
+.ds-brands { position: relative; display: grid; grid-template-columns: 1fr 1fr; flex-shrink: 0; margin: 12px 12px 0; padding: 4px; border-radius: var(--radius-full); background: var(--gray-100); }
+.ds-brands-pill { position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc(50% - 4px); border-radius: var(--radius-full); background: var(--pure-white); box-shadow: 0 1px 3px rgba(13, 13, 13, 0.14); transition: transform 0.35s var(--ease-standard); }
+.ds-brands a { position: relative; padding: 8px 6px; border-radius: var(--radius-full); text-align: center; white-space: nowrap; font: 500 13px/1 var(--font-body); color: var(--black); text-decoration: none; }
+@media (prefers-reduced-motion: reduce) { .ds-brands-pill { transition: none; } }
+.ds-guide a { color: var(--blue); font-weight: 500; }
+.ds-guide blockquote code { overflow-wrap: anywhere; font-weight: 400; font-size: 13px; }
+/* Uso de marca, licencia y pie legal */
+.ds-license h3 { margin: 0 0 8px; font: 500 18px/1.2 var(--font-body); }
+.ds-license ul { margin: 0; padding-left: 18px; list-style: disc; font: 300 15px/1.7 var(--font-body); }
+.ds-legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding-top: 24px; border-top: 1px solid var(--border-subtle); font: 400 13px/1.5 var(--font-body); color: var(--gray-600); }
+.ds-legal a { color: inherit; }
