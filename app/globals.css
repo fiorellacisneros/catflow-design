@@ -228,6 +228,7 @@ body {
 .shs-modal-header { display: flex; flex-direction: column; gap: 8px; padding-right: 40px; }
 .shs-modal-header h2 { margin: 0; font: 400 28px/1.1 var(--font-display); letter-spacing: -0.03em; }
 .shs-modal-header p { margin: 0; opacity: 0.8; }
+.shs-modal .shs-modal-header p { color: inherit; } /* sin esto hereda el color del contenedor donde se abre (p. ej. el hero oscuro) */
 .shs-modal-kicker { font: 600 12px/1 var(--font-mono), monospace; letter-spacing: 0.1em; text-transform: uppercase; color: var(--blue); }
 .shs-modal-dark .shs-modal-kicker { color: var(--gray-300); }
 .shs-modal-close { position: absolute; top: 12px; right: 12px; width: 36px; height: 36px; display: grid; place-items: center; border: none; border-radius: 50%; cursor: pointer; background: var(--black); color: var(--white); }

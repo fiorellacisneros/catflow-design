@@ -1,0 +1,31 @@
+/* Marca del evento. Todo va bajo .sc para no tocar el design system de forHuman. */
+.sc { --sc-navy: #14224a; --sc-cream: #f6f3e6; --sc-sky: #9ed3f2; --sc-lemon: #e8e52a; --sc-lilac: #bdb8ff; --sc-pink: #ff8fb8; --sc-coral: #ff5b1f; }
+.sc .sc-hero { background: var(--sc-sky); color: var(--sc-navy); }
+.sc .sc-hero p { color: var(--sc-navy); }
+.sc .sc-hero h1 { font-family: var(--sc-font-title), sans-serif; font-weight: 800; text-transform: uppercase; letter-spacing: -0.055em; line-height: 0.9; }
+.sc .sc-hero .ds-hero-kicker { color: var(--sc-navy); }
+.sc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: 16px; }
+.sc-card { display: flex; flex-direction: column; overflow: hidden; border-radius: var(--radius-md); border: 1px solid var(--border-subtle); background: var(--pure-white); }
+.sc-card > div:first-child { display: flex; align-items: center; justify-content: center; min-height: 140px; padding: 20px; }
+.sc-card > div:last-child { display: flex; flex-direction: column; gap: 6px; padding: 14px; font: 400 13px/1.4 var(--font-body); }
+.sc-card code { font-family: var(--font-mono), monospace; font-weight: 600; }
+.sc-card a { color: var(--sc-navy); font-weight: 600; margin-right: 12px; }
+.sc-type { display: flex; flex-direction: column; gap: 6px; padding: 24px; border-radius: var(--radius-md); background: var(--sc-cream); color: var(--sc-navy); }
+.sc-type small { font: 400 13px/1.4 var(--font-body); }
+.sc-slides { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 24px; }
+.sc-slides figure { margin: 0; display: flex; flex-direction: column; gap: 10px; }
+.sc-slides img { width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--border-subtle); }
+.sc-slides figcaption { font: 600 13px/1 var(--font-mono), monospace; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gray-600); }
+.sc-blob-top { position: absolute; top: 0; right: 0; width: 38%; max-width: 360px; }
+.sc-blob-side { position: absolute; right: -30px; bottom: -90px; width: 190px; }
+.sc-blob-bottom { position: absolute; left: 0; bottom: 0; width: 220px; }
+.sc .sc-hero > :not([class^="sc-blob"]):not(.ds-hero-art) { position: relative; z-index: 1; }
+/* Foto del gatito, como en la web: papel, borde, cinta lila y sombra dura. */
+.sc .sc-polaroid { z-index: 1; right: clamp(28px, 5vw, 64px); bottom: 36px; width: clamp(170px, 17vw, 220px); padding: 10px; background: var(--sc-cream); border: 2px solid var(--sc-navy); box-shadow: 5px 6px 0 rgba(20, 34, 74, 0.35); transform: rotate(4deg); }
+.sc .sc-polaroid:hover { transform: rotate(1deg); }
+.sc-polaroid img { display: block; width: 100%; height: auto; aspect-ratio: 5 / 6; object-fit: cover; border: 2px solid var(--sc-navy); }
+.sc-polaroid i { position: absolute; top: -14px; left: 50%; width: 80px; height: 26px; margin-left: -40px; border: 2px solid var(--sc-navy); background: var(--sc-lilac); transform: rotate(-5deg); }
+@media (max-width: 1100px) { .sc .sc-hero { padding-bottom: 290px; } }
+.sc .ds-level > header span, .sc .ds-tile::after { color: var(--sc-navy); }
+.sc .ds-tile:hover, .sc .ds-tile:focus-visible { border-color: var(--sc-navy); }
+.sc-card strong { font: 500 15px/1.2 var(--font-body); } /* los nombres van igual que en las tarjetas de forHuman */

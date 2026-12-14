@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { HelpModal } from "./HelpModal";
 import { Mark } from "./Mark";
 
@@ -14,7 +16,35 @@ const GROUP_ICONS: Record<string, string> = {
   Molecules: "M7 4a3 3 0 1 0 0 6 3 3 0 0 0 0-6ZM17 4a3 3 0 1 0 0 6 3 3 0 0 0 0-6ZM12 14a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z",
   Organisms: "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z",
   Templates: "M4 4h16v16H4zM4 9h16M10 9v11",
+  Legal: "M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3Z",
 };
+
+const BRANDS = [{ href: "/", label: "forHuman" }, { href: "/summer-camp", label: "Summer Camp" }];
+
+/* Cada página monta su propio menú: se recuerda la marca anterior para que la píldora se deslice desde ahí. */
+let lastBrand: number | null = null;
+
+function BrandSwitch() {
+  const path = usePathname();
+  const current = Math.max(0, BRANDS.findIndex((b) => b.href === path));
+  const [pill, setPill] = useState(() => lastBrand ?? current);
+
+  useEffect(() => {
+    lastBrand = current;
+    // dos cuadros: el primero pinta la posición anterior, el segundo arranca el deslizamiento
+    let frame = requestAnimationFrame(() => (frame = requestAnimationFrame(() => setPill(current))));
+    return () => cancelAnimationFrame(frame);
+  }, [current]);
+
+  return (
+    <div className="ds-brands" aria-label="Marca">
+      <span className="ds-brands-pill" style={{ transform: `translateX(${pill * 100}%)` }} aria-hidden="true" />
+      {BRANDS.map((b, i) => (
+        <Link key={b.href} href={b.href} aria-current={current === i ? "true" : undefined}>{b.label}</Link>
+      ))}
+    </div>
+  );
+}
 
 const isMobile = () => window.matchMedia("(max-width: 860px)").matches;
 
@@ -72,6 +102,7 @@ export function Sidebar({ groups }: { groups: NavGroup[] }) {
               <PanelIcon />
             </button>
           </div>
+          <BrandSwitch />
           <nav aria-label="Secciones">
             {groups.map((group, i) => {
               const links = group.items.map((item) => (
