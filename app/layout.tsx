@@ -9,9 +9,15 @@ const workSans = Work_Sans({ subsets: ["latin"], weight: ["300", "400", "500", "
 const inconsolata = Inconsolata({ subsets: ["latin"], variable: "--font-mono", display: "swap" }); // etiquetas en mayúscula
 const reenieBeanie = Reenie_Beanie({ subsets: ["latin"], weight: "400", variable: "--font-accent", display: "swap" }); // acentos a mano
 
+const title = "Catflow Design · Design system de forHuman";
+const description = "Colores, tipografías, componentes y presentaciones de forHuman, listos para empezar un proyecto.";
+
 export const metadata: Metadata = {
-  title: "Catflow Design",
-  description: "Colores, tipografías, botones y animaciones de forHuman para arrancar proyectos nuevos.",
+  metadataBase: new URL("https://catflow-design.vercel.app"),
+  title,
+  description,
+  openGraph: { title, description, url: "/", siteName: "Catflow Design", locale: "es_PE", type: "website" },
+  twitter: { card: "summary_large_image", title, description },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

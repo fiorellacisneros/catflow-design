@@ -7,7 +7,15 @@ import { Sidebar, type NavGroup } from "../Sidebar";
 import "../showcase.css";
 import "./summercamp.css";
 
-export const metadata: Metadata = { title: "Summer Camp · Catflow Design" };
+const pageTitle = "Summer Camp 2026 · Catflow Design";
+const pageDescription = "Colores, logo, tipografía, formas y slides para quienes presentan en el Summer Camp de forHuman, el 19 de diciembre.";
+
+export const metadata: Metadata = {
+  title: pageTitle,
+  description: pageDescription,
+  openGraph: { title: pageTitle, description: pageDescription, url: "/summer-camp", siteName: "Catflow Design", locale: "es_PE", type: "website" },
+  twitter: { card: "summary_large_image", title: pageTitle, description: pageDescription },
+};
 
 const title = Work_Sans({ subsets: ["latin"], weight: ["500", "800"], variable: "--sc-font-title" });
 
