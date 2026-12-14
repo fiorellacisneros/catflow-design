@@ -9,9 +9,21 @@ Corre `npm install && npm run dev` y abre `/` para ver todo en una página de mu
 | Quieres | Skill |
 |---|---|
 | Una presentación | `presentaciones-forhuman` |
+| Una presentación para el Summer Camp | `presentaciones-summercamp` |
 | Una web | `web-forhuman` |
 
 Están en `.claude/skills/` y funcionan al abrir Claude Code en esta carpeta. La página de muestra las explica en el botón **Pruébalo con Claude**
+
+### Presentaciones del Summer Camp
+
+Para quienes dan una charla o taller:
+
+1. Descarga este repo y abre Claude Code en la carpeta.
+2. Escribe: *"Arma mi presentación del Summer Camp sobre ___"*.
+3. Responde las preguntas (tema, tu nombre, tus puntos e imágenes).
+4. Recibes un PDF y un HTML para presentar (flechas para avanzar, `f` para pantalla completa).
+
+Las 19 variantes de lámina (texto con imagen, tabla, comparación, pasos, código, etc.) se ven en [`vista-previa.jpg`](.claude/skills/presentaciones-summercamp/vista-previa.jpg).
 
 ## Qué incluye
 
