@@ -10,7 +10,7 @@ const BLOCKS = [
   },
   {
     title: "Necesitas permiso para",
-    items: ["Usar los logos o las marcas fuera de forHuman.", "Compartir el repositorio o sus archivos.", "Vender o redistribuir las plantillas."],
+    items: ["Usar los logos o las marcas fuera de forHuman.", "Copiar o redistribuir sus archivos fuera de forHuman.", "Vender las plantillas."],
   },
   {
     title: "De terceros",

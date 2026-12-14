@@ -64,7 +64,7 @@ export function HelpModal({ compact = false }: { compact?: boolean }) {
           <div className="ds-guide">
             <h3>Primero: descarga el proyecto</h3>
             <span>
-              Las skills vienen dentro del repo <a href={REPO} target="_blank" rel="noreferrer">catflow-design en GitHub</a>. Es privado: pide acceso al equipo.
+              Las skills vienen dentro del repo <a href={REPO} target="_blank" rel="noreferrer">catflow-design en GitHub</a>.
             </span>
             <blockquote><code>{CLONE}</code></blockquote>
             <button type="button" className="ds-copy" onClick={() => copy("clone", CLONE)}>
