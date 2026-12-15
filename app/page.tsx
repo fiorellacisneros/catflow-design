@@ -4,6 +4,7 @@ import { SlidesShowcase } from "./SlidesShowcase";
 import { Sidebar, type NavGroup } from "./Sidebar";
 import { LegalFooter, License } from "./License";
 import { HelpModal } from "./HelpModal";
+import { Swatch } from "./Swatch";
 import "./showcase.css";
 
 const PRIMITIVES = [
@@ -48,15 +49,19 @@ function Swatches({ groups }: { groups: { title: string; tokens: string[] }[] })
       <span style={label}>{group.title}</span>
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(130px, 1fr))", gap: 12 }}>
         {group.tokens.map((t) => (
-          <div key={t} style={{ borderRadius: 16, overflow: "hidden", boxShadow: "inset 0 0 0 1px var(--border-subtle)" }}>
-            <div style={{ height: 72, background: `var(--${t})` }} />
-            <div style={{ padding: 10, background: "var(--pure-white)", font: "400 13px/1.3 var(--font-mono), monospace" }}>--{t}</div>
-          </div>
+          <Swatch key={t} token={t} />
         ))}
       </div>
     </div>
   ));
 }
+
+const LOGOS = [
+  { file: "forhuman-wordmark-negro", name: "Logo horizontal · negro", bg: "var(--pure-white)", wide: true },
+  { file: "forhuman-wordmark-blanco", name: "Logo horizontal · blanco", bg: "var(--black)", wide: true },
+  { file: "forhuman-mark-negro", name: "Símbolo · negro", bg: "var(--pure-white)", wide: false },
+  { file: "forhuman-mark-blanco", name: "Símbolo · blanco", bg: "var(--black)", wide: false },
+];
 
 const label = { font: "600 13px/1 var(--font-mono), monospace", letterSpacing: "0.1em", textTransform: "uppercase" as const };
 
@@ -66,6 +71,7 @@ const NAV: NavGroup[] = [
     title: "Foundations",
     about: "Lo básico: de aquí sale todo lo demás.",
     items: [
+      { id: "logos", label: "Logos", about: "Logo y símbolo de for human" },
       { id: "colors", label: "Colors", about: "Primitivos y su uso" },
       { id: "typography", label: "Typography", about: "Títulos h1–h6 y párrafos" },
       { id: "radius", label: "Radius", about: "Esquinas redondeadas" },
@@ -207,7 +213,29 @@ export default function Page() {
       <main>
         <Overview />
 
-        <Section id="colors" group="Foundations" title="Colors" description="Primitives son los colores crudos; semantic dice para qué se usa cada uno.">
+        <Section id="logos" group="Foundations" title="Logos" description="El logo horizontal y el símbolo de for human, en negro y en blanco.">
+          <div className="ds-logo-grid">
+            {LOGOS.map((l) => (
+              <figure key={l.file} className={"ds-logo-card" + (l.wide ? " is-wide" : "")}>
+                <div className="ds-logo-stage" style={{ background: l.bg }}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={`/brand/${l.file}.svg`} alt={l.name} />
+                </div>
+                <figcaption>
+                  <strong>{l.name}</strong>
+                  <a href={`/brand/${l.file}.svg`} download>Descargar SVG</a>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+          <ul className="ds-rules">
+            <li>Negro sobre fondo blanco o claro; blanco sobre fondo negro, oscuro o fotos.</li>
+            <li>Úsalo tal cual: no lo estires, no lo rotes y no le cambies el color.</li>
+            <li>El símbolo (la &quot;h&quot; en círculo) va donde no cabe el logo horizontal: avatares, íconos, pestañas.</li>
+          </ul>
+        </Section>
+
+        <Section id="colors" group="Foundations" title="Colors" description="Primitives son los colores crudos; semantic dice para qué se usa cada uno. Haz clic en un color para copiar su hexadecimal.">
           <Swatches groups={PRIMITIVES.map((g) => ({ ...g, title: `Primitives · ${g.title}` }))} />
           <Swatches groups={SEMANTIC.map((g) => ({ ...g, title: `Semantic · ${g.title}` }))} />
         </Section>
@@ -318,7 +346,7 @@ export default function Page() {
           <Stories id="cards" />
         </Section>
 
-        <Section id="steps" group="Molecules" title="Tabs & steps" description="Elige una opción y sigue la guía paso a paso. Usa Tabs + Steps juntos para un setup por herramienta.">
+        <Section id="steps" group="Molecules" title="Tabs & steps" description="Elige una opción y sigue la guía paso a paso. La píldora de Tabs se desliza hasta la pestaña activa, igual que el selector del menú. Usa Tabs + Steps juntos para un setup por herramienta.">
           <Stories id="steps" />
         </Section>
 

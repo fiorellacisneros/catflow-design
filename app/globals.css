@@ -218,6 +218,13 @@ body {
 .shs-text-xs { margin: 0; font: 400 var(--text-xs)/1.45 var(--font-body); }
 .shs-text-xxs { margin: 0; font: 400 var(--text-xxs)/1.4 var(--font-body); }
 
+/* ---------- Tabs ---------- */
+.shs-tabs { position: relative; display: inline-flex; flex-wrap: wrap; gap: 6px; padding: 6px; align-self: flex-start; background: var(--gray-100); border: 1px solid var(--border-subtle); border-radius: 14px; }
+.shs-tabs-pill { position: absolute; top: 0; left: 0; border-radius: 9px; background: var(--pure-white); box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12); transition: transform 0.35s var(--ease-standard), width 0.35s var(--ease-standard), height 0.35s var(--ease-standard); pointer-events: none; }
+.shs-tab { position: relative; display: inline-flex; align-items: center; gap: 8px; border: 0; border-radius: 9px; padding: 9px 14px; background: transparent; color: var(--gray-600); font: 500 14px/1 var(--font-body), sans-serif; cursor: pointer; transition: color 0.2s var(--ease-standard); }
+.shs-tab[aria-selected="true"] { color: var(--black); font-weight: 600; }
+@media (prefers-reduced-motion: reduce) { .shs-tabs-pill, .shs-tab { transition: none; } }
+
 /* ---------- Modal ---------- */
 .shs-modal { margin: auto; padding: 0; border: none; border-radius: 20px; width: min(520px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45); }
 .shs-modal::backdrop { background: rgba(13, 13, 13, 0.62); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }

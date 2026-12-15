@@ -22,7 +22,21 @@ Para agregar un componente: ponlo en la página que le corresponde en `app/page.
 ### Panel de propiedades
 En cada página de componente hay un panel tipo Storybook (sin instalar Storybook): vista previa, propiedades que se pueden cambiar o apagar, botón **Reiniciar** y el código resultante. Al crear o cambiar un componente, actualiza sus controles en `app/Stories.tsx`.
 
+## Logos
+Vienen de https://team.forhuman.studio/ y están en `public/brand/` (SVG).
+
+| Archivo | Cuándo |
+|---|---|
+| `forhuman-wordmark-negro.svg` | Logo horizontal sobre blanco o fondos claros |
+| `forhuman-wordmark-blanco.svg` | Logo horizontal sobre negro, fondos oscuros o fotos |
+| `forhuman-mark-negro.svg` | Símbolo (h en círculo) sobre blanco o claro |
+| `forhuman-mark-blanco.svg` | Símbolo sobre oscuro |
+
+Úsalos tal cual: sin estirar, rotar ni cambiar el color. Para diapositivas hay copias con medidas del Figma en `public/slides/logo-*.svg`. Si necesitas PNG, WEBP o JPG, están en esa misma web.
+
 ## Color tokens
+En la muestra, **haz clic en un color para copiar su hexadecimal** (`#RRGGBB`): aparece "Copiado" (Work Sans light) sobre el color durante 1,6 s. El hex se lee del color real en pantalla, así que siempre coincide con la variable. Componente: `app/Swatch.tsx`.
+
 Tres niveles, todos en `app/globals.css`. Los componentes usan **semantic** o **button tokens**, nunca primitives.
 
 ### 1. Primitives
@@ -247,7 +261,7 @@ Salieron de la landing de flowmcp (forhuman-lab): una guía de instalación por 
 ```tsx
 <Tabs items={[{ id: "cursor", label: "Cursor", icon: <Logo /> }]} value={app} onChange={setApp} ariaLabel="Elige tu app" />
 ```
-Píldoras dentro de una barra `--gray-100`; la activa sube en `--pure-white` con una sombra suave y el texto en negrita. Úsalas para elegir **una** opción que cambia el contenido de abajo; no para navegar entre páginas. Con 5 pestañas o menos cabe en una fila; si no, baja a la siguiente.
+Píldoras dentro de una barra `--gray-100`. **Animación:** una píldora `--pure-white` con sombra suave se desliza hasta la pestaña elegida (0,35 s, curva `--ease-standard`, solo `transform`, ancho y alto) y el texto activo pasa a negrita y negro (0,2 s). Es la misma animación del selector forHuman / Summer Camp del menú lateral. La primera vez se pinta ya en su sitio, sin deslizar; con "reducir movimiento" activado en el sistema, no se anima. Si cambia el ancho de la barra, la píldora se reajusta sola. Clases: `.shs-tabs`, `.shs-tabs-pill`, `.shs-tab`; si haces tus propias pestañas, copia esas tres y la misma transición. Úsalas para elegir **una** opción que cambia el contenido de abajo; no para navegar entre páginas. Con 5 pestañas o menos cabe en una fila; si no, baja a la siguiente.
 
 ### Steps
 ```tsx

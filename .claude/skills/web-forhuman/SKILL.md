@@ -21,6 +21,7 @@ Qué página es, para quién, qué debe lograr y qué textos e imágenes hay.
 - Usa los componentes existentes antes de crear otros.
 - Usa colores semantic o button tokens; nunca primitives ni códigos sueltos. No inventes colores ni fuentes sin preguntar.
 - Fuentes: Manrope (títulos), Work Sans (texto), Inconsolata (etiquetas), Reenie Beanie (acentos).
+- Logos: `public/brand/forhuman-wordmark-negro|blanco.svg` (horizontal) y `forhuman-mark-negro|blanco.svg` (símbolo). Negro sobre blanco o claro, blanco sobre negro u oscuro. No los estires ni les cambies el color.
 - Tamaños: títulos `.shs-h1`…`.shs-h6`; párrafos `.shs-text-lg|md|sm|xs|xxs` (`sm` es el normal). No inventes otros.
 - En web evita negro y blanco puros en texto y fondo.
 - Nombres en inglés para componentes, variantes y tokens.

@@ -1,10 +1,16 @@
 "use client";
 
-import { ReactNode } from "react";
+import { ReactNode, useEffect, useLayoutEffect, useRef, useState } from "react";
 
 export type TabItem = { id: string; label: string; icon?: ReactNode };
 
-/** Pestañas en píldora para elegir una opción (p. ej. la app de IA). La activa sube en blanco. */
+type Box = { x: number; y: number; w: number; h: number };
+
+/**
+ * Pestañas en píldora para elegir una opción (p. ej. la app de IA).
+ * La píldora blanca se desliza hasta la pestaña activa (0,35 s, `--ease-standard`),
+ * igual que el selector de marca del menú lateral.
+ */
 export function Tabs({
   items,
   value,
@@ -16,21 +22,39 @@ export function Tabs({
   onChange: (id: string) => void;
   ariaLabel?: string;
 }) {
+  const list = useRef<HTMLDivElement>(null);
+  const [box, setBox] = useState<Box | null>(null);
+  const [ready, setReady] = useState(false);
+
+  const measure = () => {
+    const el = list.current?.querySelector<HTMLElement>('[aria-selected="true"]');
+    if (el) setBox({ x: el.offsetLeft, y: el.offsetTop, w: el.offsetWidth, h: el.offsetHeight });
+  };
+
+  useLayoutEffect(measure, [value, items.length]);
+
+  // la primera posición se pinta sin deslizar; desde ahí, cada cambio anima
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => setReady(true));
+    const ro = new ResizeObserver(measure);
+    if (list.current) ro.observe(list.current);
+    return () => { cancelAnimationFrame(frame); ro.disconnect(); };
+  }, []);
+
   return (
-    <div
-      role="tablist"
-      aria-label={ariaLabel}
-      style={{
-        display: "inline-flex",
-        flexWrap: "wrap",
-        gap: 6,
-        padding: 6,
-        background: "var(--gray-100)",
-        border: "1px solid var(--border-subtle)",
-        borderRadius: 14,
-        alignSelf: "flex-start",
-      }}
-    >
+    <div ref={list} role="tablist" aria-label={ariaLabel} className="shs-tabs">
+      {box && (
+        <span
+          className="shs-tabs-pill"
+          aria-hidden="true"
+          style={{
+            width: box.w,
+            height: box.h,
+            transform: `translate(${box.x}px, ${box.y}px)`,
+            transition: ready ? undefined : "none",
+          }}
+        />
+      )}
       {items.map((item) => {
         const active = item.id === value;
         return (
@@ -40,20 +64,7 @@ export function Tabs({
             role="tab"
             aria-selected={active}
             onClick={() => onChange(item.id)}
-            style={{
-              display: "inline-flex",
-              alignItems: "center",
-              gap: 8,
-              border: 0,
-              borderRadius: 9,
-              padding: "9px 14px",
-              background: active ? "var(--pure-white)" : "transparent",
-              boxShadow: active ? "0 1px 4px rgba(0,0,0,0.12)" : "none",
-              color: active ? "var(--black)" : "var(--gray-600)",
-              font: `${active ? 600 : 500} 14px/1 var(--font-body), sans-serif`,
-              cursor: "pointer",
-              transition: "background 0.2s var(--ease-standard), color 0.2s var(--ease-standard)",
-            }}
+            className="shs-tab"
           >
             {item.icon}
             {item.label}
